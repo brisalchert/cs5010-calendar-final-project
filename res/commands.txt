@@ -1,0 +1,31 @@
+create calendar --name "Spring Semester" --timezone America/New_York
+use calendar --name "Spring Semester"
+create event PDP from 2026-01-08T14:00 to 2026-01-08T15:30 repeats TR until 2026-04-23
+create event "PDP Final Project Due" on 2026-04-28
+create event DBMS from 2026-01-07T10:30 to 2026-01-07T11:35 repeats MWR until 2026-04-23
+create event "DBMS Final" from 2026-04-28T09:00 to 2026-04-28T12:00
+edit event location PDP from 2026-04-23T14:00 to 2026-04-23T15:30 with "Ell Hall 400 for last class"
+edit series description PDP from 2026-04-23T14:00 with "CS5010: Programming Design Paradigm"
+edit events description DBMS from 2026-02-02T10:30 with "Covering new topics"
+print events on 2026-04-23
+print events from 2026-02-16T08:00 to 2026-02-20T17:00
+create calendar --name calendar2 --timezone America/New_York
+use calendar --name calendar2
+edit calendar --name calendar2 --property name "Silicon Valley Campus"
+edit calendar --name "Silicon Valley Campus" --property timezone America/Los_Angeles
+create event "Teachers Conference" on 2026-01-05
+edit event description "Teachers Conference" from 2026-01-05T08:00 to 2026-01-05T17:00 with "Discuss syllabus"
+edit event location "Teachers Conference" from 2026-01-05T08:00 to 2026-01-05T17:00 with "Room 132"
+edit event status "Teachers Conference" from 2026-01-05T08:00 to 2026-01-05T17:00 with private
+edit event end "Teachers Conference" from 2026-01-05T08:00 to 2026-01-05T17:00 with 2026-01-05T12:00
+copy event "Teachers Conference" on 2026-01-05T08:00 --target "Spring Semester" to 2026-01-06T11:00
+use calendar --name "Spring Semester"
+show status on 2026-01-06T13:00
+copy events on 2026-04-28 --target "Silicon Valley Campus" to 2026-04-30
+copy events between 2026-01-07 and 2026-04-23 --target "Silicon Valley Campus" to 2026-01-07
+export cal spring-semester.csv
+use calendar --name "Silicon Valley Campus"
+print events on 2026-04-30
+print events from 2026-03-23T07:00 to 2026-03-27T17:00
+export cal silicon-valley.ical
+exit

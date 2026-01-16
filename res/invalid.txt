@@ -1,0 +1,28 @@
+use calendar --name "Spring Semester"
+create event PDP from 2026-01-08T14:00 to 2026-01-08T15:30 repeats TR until 2026-04-23
+create calendar --name "Spring Semester" --timezone America/New_York
+use calendar --name "Spring Semester"
+create event Meeting from 2026-03-18T45:00 to 2026-03-89T17:00
+create event Seminar on 2026-01-04
+create event "Study Session" from 2026-03-17T18:00 to 2026-03-17T14:30 repeats MTWRF for 6 times
+print events on 2026-03-18
+print events from 2026-03-19T08:00 to 2026-03-19T22:00
+edit event end Seminar from 2026-01-04T08:00 to 2026-01-04T17:00 with 2026-01-03T08:00
+edit event start Seminar from 2026-01-03T08:00 to 2026-01-04T17:00 with 2026-01-04T18:00
+edit events location "Study session" from 2026-03-17T18:00 with "Room 540"
+edit series website Class from 2026-03-16T10:00 with "website url"
+create calendar --name "Spring Semester" --timezone America/Los_Angeles
+create calendar name calendar2 --timezone Australia/Sydney
+create calendar --name calendar2 timezone Australia/Sydney
+create calendar --name calendar2 --timezone New_York
+edit --name "Spring Semester" --property name newTestName
+copy events on 2026-01-01 target "Spring Semester" to 2026-03-05
+copy events on 2026-01-01 --target "Spring Semester" to 2026-01-01
+copy events between 2026-01-01 to 2026-02-01 --target "Spring Semester" to 2026-03-05
+use --name "Spring Semester"
+edit calendar --name "Spring Semester" --property start 2026-01-01
+copy events on 2026-01-01 --target "Spring Semester" to tomorrow
+copy reminders on 2026-01-01 --target "Spring Semester" to 2026-01-02
+export google-calendar.csv
+export cal calendar.txt
+exit
